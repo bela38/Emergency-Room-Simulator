@@ -75,7 +75,7 @@ public class Main {
             gui.setNachname(ersterPatient.getLastname());
             gui.drawPatient(ersterPatient.getPictureSource());
         } else{
-            System.out.println("Die Warteschlange ist leer. Niemand wartet mehr auf eine Bahndlung.");
+            System.out.println("Die Warteschlange ist leer. Niemand wartet mehr auf eine Behndlung.");
             System.out.println("");
         }
     }
