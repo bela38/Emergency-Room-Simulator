@@ -1,6 +1,6 @@
 import java.nio.file.*;
 import java.util.*;
-import java.awt.Color; //Test
+import java.awt.Color;
 
 public class Main {
     
