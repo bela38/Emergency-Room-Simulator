@@ -65,6 +65,8 @@ public class Main {
     public static void aufrufen(){
         
         if(!warteliste.isEmpty()){
+            sortQueueList();
+            
             gui.setBackgroundColor(Color.YELLOW);
             
             patient ersterPatient = warteliste.getFirst();
@@ -75,7 +77,7 @@ public class Main {
             gui.setNachname(ersterPatient.getLastname());
             gui.drawPatient(ersterPatient.getPictureSource());
         } else{
-            System.out.println("Die Warteschlange ist leer. Niemand wartet mehr auf eine Behndlung.");
+            System.out.println("Die Warteschlange ist leer. Niemand wartet mehr auf eine Behandlung.");
             System.out.println("");
         }
     }
@@ -118,11 +120,38 @@ public class Main {
             System.out.println("Erst Patienten aus der Warteschlange aufrufen!");
             System.out.println("");
         } else{
-            System.out.println("Die Warteschlange ist leer. Niemand wartet mehr auf eine Bahndlung.");
+            System.out.println("Die Warteschlange ist leer. Niemand wartet mehr auf eine Behandlung.");
             System.out.println("");
             Main.newEmergency();
         }
         
+    }
+    
+    public static void sortQueueList(){
+        List<patient> tempList = new ArrayList<>();
+
+        while (!warteliste.isEmpty()) {
+            patient neuerPatient = warteliste.removeFirst();
+            ListIterator<patient> iterator = tempList.listIterator();
+            boolean eingefuegt = false;
+    
+            while (iterator.hasNext()) {
+                patient currentPatient = iterator.next();
+    
+                if (neuerPatient.getDringlichkeit() < currentPatient.getDringlichkeit()) {
+                    iterator.previous();
+                    iterator.add(neuerPatient);
+                    eingefuegt = true;
+                    break;
+                }
+            }
+    
+            if (!eingefuegt) {
+                iterator.add(neuerPatient);
+            }
+        }
+
+        warteliste.addAll(tempList);
     }
     
     public static void newEmergency(){
@@ -270,7 +299,7 @@ public class Main {
     
     public static void boellerInHandExpolodiert(){
         setRandomPatientPicture();
-        gui.setMonolog("Es ist zwar noch nicht Sylvester. Aber ein Böller aus Polen hat zu früh gezündet und ist mir in der Hand explodiert. Naja, jetzt hat der Handchirug immerhin etwas zu puzzlen.");
+        gui.setMonolog("Es ist zwar noch nicht Silvester. Aber ein Böller aus Polen hat zu früh gezündet und ist mir in der Hand explodiert. Naja, jetzt hat der Handchirug immerhin etwas zu puzzlen.");
     }
     
     public static void herzinfakt(){
@@ -290,7 +319,7 @@ public class Main {
     
     public static void lebensmittelvergiftung(){
         setRandomPatientPicture();
-        gui.setMonolog("ICh muss durchgehend kotzen. Ich glaube der Döner gestern ist mir nicht gut bekommen.");
+        gui.setMonolog("Ich muss durchgehend kotzen. Ich glaube der Döner gestern ist mir nicht gut bekommen.");
     }
     
     public static void muskelverspannung(){
