@@ -1,0 +1,14 @@
+#BlueJ class context
+#Thu Dec 10 13:04:38 CET 2026
+comment0.target=patient
+comment1.params=pFirstname pLastname
+comment1.target=patient(java.lang.String, java.lang.String)
+comment2.target=java.lang.String getFirstname()
+comment3.target=java.lang.String getLastname()
+comment4.params=pDringlichkeit
+comment4.target=void setDringlichkeit(int)
+comment5.target=int getDringlichkeit()
+comment6.params=pPictureSource
+comment6.target=void setPictureSource(java.lang.String)
+comment7.target=java.lang.String getPictureSource()
+numComments=8

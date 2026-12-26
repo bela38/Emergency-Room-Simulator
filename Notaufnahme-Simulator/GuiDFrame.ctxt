@@ -1,0 +1,34 @@
+#BlueJ class context
+#Thu Dec 17 12:37:13 CET 2026
+comment0.target=GuiDFrame
+comment1.target=GuiDFrame()
+comment10.params=e
+comment10.target=void actionPerformed(java.awt.event.ActionEvent)
+comment11.params=pictureSource
+comment11.target=void drawPatient(java.lang.String)
+comment12.params=pMonolog
+comment12.target=void setMonolog(java.lang.String)
+comment13.params=pVorname
+comment13.target=void setVorname(java.lang.String)
+comment14.params=pNachname
+comment14.target=void setNachname(java.lang.String)
+comment15.params=pColor
+comment15.target=void setBackgroundColor(java.awt.Color)
+comment16.params=args
+comment16.target=void main(java.lang.String[])
+comment2.target=void setupGUI()
+comment3.params=e
+comment3.target=void actionPerformed(java.awt.event.ActionEvent)
+comment4.params=e
+comment4.target=void actionPerformed(java.awt.event.ActionEvent)
+comment5.params=e
+comment5.target=void actionPerformed(java.awt.event.ActionEvent)
+comment6.params=e
+comment6.target=void actionPerformed(java.awt.event.ActionEvent)
+comment7.params=e
+comment7.target=void actionPerformed(java.awt.event.ActionEvent)
+comment8.params=e
+comment8.target=void actionPerformed(java.awt.event.ActionEvent)
+comment9.params=e
+comment9.target=void actionPerformed(java.awt.event.ActionEvent)
+numComments=17

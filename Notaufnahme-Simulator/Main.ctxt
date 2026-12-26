@@ -1,0 +1,30 @@
+#BlueJ class context
+#Thu Dec 17 12:38:54 CET 2026
+comment0.target=Main
+comment1.target=java.lang.String randomFirstname()
+comment10.target=void kopfplatzwunde()
+comment11.target=void uebergewicht()
+comment12.target=void kindMitLego()
+comment13.target=void schusswunde()
+comment14.target=void stichwunde()
+comment15.target=void demenz()
+comment16.target=void hypochonder()
+comment17.target=void psychKG()
+comment18.target=void boellerInHandExpolodiert()
+comment19.target=void herzinfakt()
+comment2.target=java.lang.String randomLastname()
+comment20.target=void gebrochenesBein()
+comment21.target=void emotionalerSchmerz()
+comment22.target=void lebensmittelvergiftung()
+comment23.target=void muskelverspannung()
+comment24.target=void schlaganfall()
+comment3.target=patient newPatient()
+comment4.target=void main()
+comment5.target=void aufrufen()
+comment6.params=room
+comment6.target=void behandeln(int)
+comment7.target=void newEmergency()
+comment8.params=pDringlichkeit
+comment8.target=void fertigAction(int)
+comment9.target=void setRandomPatientPicture()
+numComments=25
