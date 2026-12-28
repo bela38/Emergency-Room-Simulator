@@ -64,10 +64,14 @@ public class Main {
     
     public static void aufrufen(){
         
+        Main.checkForEmptyRooms();
+        
         if(!warteliste.isEmpty()){
             sortQueueList();
             
             gui.setBackgroundColor(Color.YELLOW);
+            
+            gui.setMonolog("Warteschlange");
             
             patient ersterPatient = warteliste.getFirst();
             
@@ -154,6 +158,29 @@ public class Main {
         warteliste.addAll(tempList);
     }
     
+    public static void checkForEmptyRooms(){
+        if(room1empty){
+            gui.setBackgroundColorRoom1(Color.GREEN);
+        } else if(!room1empty){
+            gui.setBackgroundColorRoom1(Color.RED);
+        }
+        if(room2empty){
+            gui.setBackgroundColorRoom2(Color.GREEN);
+        } else if(!room1empty){
+            gui.setBackgroundColorRoom2(Color.RED);
+        }
+        if(room3empty){
+            gui.setBackgroundColorRoom3(Color.GREEN);
+        } else if(!room1empty){
+            gui.setBackgroundColorRoom3(Color.RED);
+        }
+        if(room4empty){
+            gui.setBackgroundColorRoom4(Color.GREEN);
+        } else if(!room1empty){
+            gui.setBackgroundColorRoom4(Color.RED);
+        }
+    }
+    
     public static void newEmergency(){
         
         try {
@@ -162,6 +189,8 @@ public class Main {
             gui.setNachname(pPatient.getLastname());
             
             gui.setBackgroundColor(Color.WHITE);
+            
+            Main.checkForEmptyRooms();
             
             aufgerufen = false;
             
@@ -214,10 +243,6 @@ public class Main {
             }
             
             gui.drawPatient(pPatient.getPictureSource());
-            
-            if(room1empty){
-                //
-            }
             
         } catch (Exception e) {
             e.printStackTrace();
