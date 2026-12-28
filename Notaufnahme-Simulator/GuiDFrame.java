@@ -1,4 +1,4 @@
-//Code Genarated by JGuiD
+//Code partially Genarated by JGuiD
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -127,6 +127,7 @@ public class GuiDFrame extends JFrame
     room1.setLocation(345,252);
     room1.setSize(125,40);
     room1.setText("Behandlung I");
+    room1.setForeground(Color.WHITE);
     room1.setToolTipText("Behandlung I zuweisen");
     getContentPane().add(room1);
     
@@ -140,6 +141,7 @@ public class GuiDFrame extends JFrame
     room2.setLocation(515,252);
     room2.setSize(125,40);
     room2.setText("Behandlung II");
+    room2.setForeground(Color.WHITE);
     room2.setToolTipText("Behandlung II zuweisen");
     getContentPane().add(room2);
     
@@ -153,6 +155,7 @@ public class GuiDFrame extends JFrame
     room3.setLocation(345,306);
     room3.setSize(125,40);
     room3.setText("Behandlung III");
+    room3.setForeground(Color.WHITE);
     room3.setToolTipText("Behandlung III zuweisen");
     getContentPane().add(room3);
     
@@ -166,6 +169,7 @@ public class GuiDFrame extends JFrame
     room4.setLocation(515,306);
     room4.setSize(125,40);
     room4.setText("Behandlung IV");
+    room4.setForeground(Color.WHITE);
     room4.setToolTipText("Behandlung IV zuweisen");
     getContentPane().add(room4);
     
@@ -223,6 +227,22 @@ public class GuiDFrame extends JFrame
    
    public void setBackgroundColor(Color pColor){
        bildPatient.setBackground(pColor);
+   }
+   
+   public void setBackgroundColorRoom1(Color pColor){
+       room1.setBackground(pColor);
+   }
+   
+   public void setBackgroundColorRoom2(Color pColor){
+       room2.setBackground(pColor);
+   }
+   
+   public void setBackgroundColorRoom3(Color pColor){
+       room3.setBackground(pColor);
+   }
+   
+   public void setBackgroundColorRoom4(Color pColor){
+       room4.setBackground(pColor);
    }
    
     public static void main( String args[] )

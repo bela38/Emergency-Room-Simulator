@@ -1,6 +1,6 @@
 # Emergency Room Simulator
 
-Note: This is a school project. (It is in German)
+This is a school project.
 
 You play as the nurse responsible for triage
 
