@@ -1,6 +1,9 @@
 import java.nio.file.*;
 import java.util.*;
 import java.awt.Color;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 public class Main {
     
@@ -15,6 +18,8 @@ public class Main {
     private static boolean room4empty = true;
     
     private static boolean aufgerufen = false;
+    
+    private static ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
     
     private static String randomFirstname(){
         
@@ -56,6 +61,7 @@ public class Main {
         try {
             gui = new GuiDFrame();
             newEmergency();
+            Main.checkForEmptyRooms();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -63,8 +69,6 @@ public class Main {
     }
     
     public static void aufrufen(){
-        
-        Main.checkForEmptyRooms();
         
         if(!warteliste.isEmpty()){
             sortQueueList();
@@ -96,28 +100,36 @@ public class Main {
                 patient PatRoom1 = parPatient;
                 room1empty = false;
                 warteliste.removeFirst();
+                Main.checkForEmptyRooms();
+                Main.startTreatmentTimer(1);
                 Main.aufrufen();
             }
             if(room == 2 && room2empty){
                 patient PatRoom2 = parPatient;
                 room2empty = false;
                 warteliste.removeFirst();
+                Main.checkForEmptyRooms();
+                Main.startTreatmentTimer(2);
                 Main.aufrufen();
             }
             if(room == 3 && room3empty){
                 patient PatRoom3 = parPatient;
                 room3empty = false;
                 warteliste.removeFirst();
+                Main.checkForEmptyRooms();
+                Main.startTreatmentTimer(3);
                 Main.aufrufen();
             }
             if(room == 4 && room4empty){
                 patient PatRoom4 = parPatient;
                 room4empty = false;
                 warteliste.removeFirst();
+                Main.checkForEmptyRooms();
+                Main.startTreatmentTimer(4);
                 Main.aufrufen();
             }
             else {
-                System.out.println("Der Bahndlungsraum " + room + " ist besetzt.");
+                System.out.println("Der Behndlungsraum " + room + " ist besetzt.");
                 System.out.println("");
             }
         } else if(!aufgerufen){
@@ -166,19 +178,40 @@ public class Main {
         }
         if(room2empty){
             gui.setBackgroundColorRoom2(Color.GREEN);
-        } else if(!room1empty){
+        } else if(!room2empty){
             gui.setBackgroundColorRoom2(Color.RED);
         }
         if(room3empty){
             gui.setBackgroundColorRoom3(Color.GREEN);
-        } else if(!room1empty){
+        } else if(!room3empty){
             gui.setBackgroundColorRoom3(Color.RED);
         }
         if(room4empty){
             gui.setBackgroundColorRoom4(Color.GREEN);
-        } else if(!room1empty){
+        } else if(!room4empty){
             gui.setBackgroundColorRoom4(Color.RED);
         }
+    }
+    
+    private static void startTreatmentTimer(int room){
+        int dauer = (int) (Math.random()*26) + 5;
+        
+        scheduler.schedule(new Runnable() {
+            @Override
+            public void run() {
+                javax.swing.SwingUtilities.invokeLater(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (room == 1) room1empty = true;
+                        if (room == 2) room2empty = true;
+                        if (room == 3) room3empty = true;
+                        if (room == 4) room4empty = true;
+                        
+                        Main.checkForEmptyRooms();
+                    }
+                });
+            }
+        }, dauer, TimeUnit.SECONDS);
     }
     
     public static void newEmergency(){
@@ -189,8 +222,6 @@ public class Main {
             gui.setNachname(pPatient.getLastname());
             
             gui.setBackgroundColor(Color.WHITE);
-            
-            Main.checkForEmptyRooms();
             
             aufgerufen = false;
             
